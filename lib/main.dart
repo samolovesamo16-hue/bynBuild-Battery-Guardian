@@ -19,7 +19,7 @@ class DashboardPage extends StatefulWidget{const DashboardPage({super.key});@ove
 class _DashboardPageState extends State<DashboardPage>{
  Map battery={};List<Map>apps=[],usage=[];Set<String>selected={};bool busy=true;String query='';
  @override void initState(){super.initState();refresh();}
- Future<void>refresh()async{setState(()=>busy=true);try{final v=await Future.wait([Bridge.battery(),Bridge.apps(),Bridge.usage(),Bridge.selected()]);if(!mounted)return;setState(()=>{battery=v[0]as Map,apps=v[1]as List<Map>,usage=v[2]as List<Map>,selected=v[3]as Set<String>,busy=false});}catch(_){if(mounted)setState(()=>busy=false);}}
+ Future<void>refresh()async{setState(()=>busy=true);try{final v=await Future.wait([Bridge.battery(),Bridge.apps(),Bridge.usage(),Bridge.selected()]);if(!mounted)return;setState((){battery=v[0]as Map;apps=v[1]as List<Map>;usage=v[2]as List<Map>;selected=v[3]as Set<String>;busy=false;});}catch(_){if(mounted)setState(()=>busy=false);}}
  Future<void>toggle(String p,bool on)async{setState(()=>on?selected.add(p):selected.remove(p));await Bridge.save(selected);}
  Future<void>restrictions()async{final chosen=apps.where((a)=>selected.contains(a['packageName'])).toList();if(chosen.isEmpty)return;await Bridge.open('openAppDetails',chosen.first['packageName']as String);if(!mounted)return;showDialog(context:context,builder:(c)=>Directionality(textDirection:TextDirection.rtl,child:AlertDialog(title:const Text('تقييد نشاط التطبيقات'),content:Text('تم فتح إعدادات التطبيق '+chosen.first['label'].toString()+'. اختر البطارية ثم قيّد نشاط الخلفية. كرر ذلك لكل تطبيق محدد.'),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:const Text('حسنًا'))])));}
  @override Widget build(BuildContext context){
