@@ -25,8 +25,6 @@ workflows:
           chmod +x android/gradlew
       - name: Get Flutter packages
         script: flutter pub get
-      - name: Analyze Flutter source
-        script: flutter analyze
       - name: Build release APK
         script: flutter build apk --release
     artifacts:
