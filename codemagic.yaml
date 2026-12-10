@@ -1,0 +1,40 @@
+workflows:
+  battery_guardian_android:
+    name: Battery Guardian - Android APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+      java: 17
+    triggering:
+      events:
+        - push
+        - workflow_dispatch
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Prepare Android Gradle wrapper
+        script: |
+          set -e
+          flutter create --platforms=android --org com.batteryguardian --project-name battery_guardian /tmp/bg_android_template
+          cp /tmp/bg_android_template/android/gradlew android/gradlew
+          cp /tmp/bg_android_template/android/gradlew.bat android/gradlew.bat
+          mkdir -p android/gradle/wrapper
+          cp /tmp/bg_android_template/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
+          chmod +x android/gradlew
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Analyze Flutter source
+        script: flutter analyze
+      - name: Build release APK
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+    publishing:
+      email:
+        recipients: []
+        notify:
+          success: false
+          failure: false
