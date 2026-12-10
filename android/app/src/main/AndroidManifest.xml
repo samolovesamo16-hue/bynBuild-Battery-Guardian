@@ -7,8 +7,7 @@
     </queries>
     <application
         android:label="الحارس الذكي للبطارية"
-        android:name="${applicationName}"
->
+        android:name="${applicationName}">
         <activity
             android:name=".MainActivity"
             android:exported="true"
