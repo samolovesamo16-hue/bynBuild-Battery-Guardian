@@ -8,7 +8,7 @@
     <application
         android:label="الحارس الذكي للبطارية"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+>
         <activity
             android:name=".MainActivity"
             android:exported="true"
